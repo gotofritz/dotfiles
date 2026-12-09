@@ -102,6 +102,14 @@ function gmain() {
 	fi
 }
 
+# gmain, then make install and notify
+# usage: gmain-install [branch-name]  (passed through to gmain)
+function gmain-install() {
+	gmain "$@" \
+		&& make install \
+		&& cmux notify --title '✓ Installed!'
+}
+
 function roborevbranch() {
 	before=$(git rev-parse HEAD)
 	git pull
