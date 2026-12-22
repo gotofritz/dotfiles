@@ -1,9 +1,16 @@
-# git worktree add — must be run from a folder named "main"
+# git worktree add — runs from the folder named "main"
+# (cds into it first if called from main's parent or from a sibling of main/)
 # usage: gwa [branch-name]  (omit to pick with fzf)
 function gwa() {
 	if [[ "$(basename "$PWD")" != "main" ]]; then
-		echo "gwa: must be run from a directory named 'main'" >&2
-		return 1
+		if [[ -d main ]]; then
+			cd main || return 1
+		elif [[ -d ../main ]]; then
+			cd ../main || return 1
+		else
+			echo "gwa: no 'main' directory here or in the parent directory" >&2
+			return 1
+		fi
 	fi
 	if ! git rev-parse --git-dir &>/dev/null; then
 		echo "gwa: not a git repo" >&2
